@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { configNegocio } from "@/lib/config";
 import { Field, inputClass } from "@/components/ui/Field";
+import { PasswordField } from "@/components/ui/PasswordField";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -46,15 +47,12 @@ export default function LoginPage() {
           />
         </Field>
 
-        <Field label="Contraseña">
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
-          />
-        </Field>
+        <PasswordField
+          label="Contraseña"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
         {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
 

@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
+import { PasswordField } from "@/components/ui/PasswordField";
 import { Rol, Usuario } from "@/types";
 import { UsuarioInput } from "@/lib/services/usuarios";
 
@@ -52,16 +53,13 @@ export function UsuarioForm({
           className={inputClass}
         />
       </Field>
-      <Field label={inicial ? "Nueva contraseña (opcional)" : "Contraseña"}>
-        <input
-          type="password"
-          required={!inicial}
-          minLength={8}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
-        />
-      </Field>
+      <PasswordField
+        label={inicial ? "Nueva contraseña (opcional)" : "Contraseña"}
+        required={!inicial}
+        minLength={8}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
       <Field label="Rol">
         <select
           value={rol}

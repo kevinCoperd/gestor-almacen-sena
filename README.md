@@ -66,3 +66,4 @@ npm run lint     # eslint
 ## Estado
 
 Esqueleto inicial: rutas, layout, autenticación JWT (contexto + middleware) y páginas de cada módulo listas para conectarse a los endpoints REST del backend. Falta integrar llamadas reales (React Query) a cada módulo.
+# gestor-almacen-sena
